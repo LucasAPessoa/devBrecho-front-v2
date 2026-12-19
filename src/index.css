@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "@fontsource-variable/inter";
 
+/* Tema escuro: classe .dark no <html> (aplicada pelo script do index.html e pelo ThemeProvider). */
+@custom-variant dark (&:is(.dark *));
+
 /*
  * Direção visual "Arara".
  * A cor de marca é um único token: troque --brand (e --brand-foreground)
@@ -11,6 +14,9 @@
     --brand: #c2410c;
     --brand-foreground: #ffffff;
     --brand-soft: #fdeee6;
+    /* Painel grande de marca (login). No escuro fica mais fundo que --brand. */
+    --brand-panel: var(--brand);
+    --brand-panel-foreground: #ffffff;
 
     --radius: 0.75rem;
     --background: #faf7f2;
@@ -28,10 +34,130 @@
     --accent: #f4efe8;
     --accent-foreground: #1f1a17;
     --destructive: #b91c1c;
+    --destructive-foreground: #ffffff;
     --border: #e8e1d7;
+    --border-strong: oklch(86.9% 0.005 56.366);
     --input: #ddd4c8;
     --ring: var(--brand);
     --sidebar: #fffdf9;
+    --overlay: rgb(0 0 0 / 0.5);
+
+    /*
+     * Tons de status (pills, chips, cartões, avisos). Cada tom tem:
+     * -soft (fundo), -border, -border-strong (hover), -text (texto sobre o
+     * fundo da página), -fg (texto sobre -soft) e -solid (bolinhas, badges).
+     */
+    --danger-soft: oklch(97.1% 0.013 17.38);
+    --danger-border: oklch(88.5% 0.062 18.334);
+    --danger-border-strong: oklch(80.8% 0.114 19.571);
+    --danger-text: oklch(50.5% 0.213 27.518);
+    --danger-fg: oklch(44.4% 0.177 26.899);
+    --danger-solid: oklch(57.7% 0.245 27.325);
+    --danger-solid-foreground: #ffffff;
+
+    --warning-soft: oklch(98.7% 0.022 95.277);
+    --warning-border: oklch(92.4% 0.12 95.746);
+    --warning-border-strong: oklch(87.9% 0.169 91.605);
+    --warning-text: oklch(47.3% 0.137 46.201);
+    --warning-fg: oklch(41.4% 0.112 45.904);
+    --warning-solid: oklch(76.9% 0.188 70.08);
+
+    --success-soft: oklch(97.9% 0.021 166.113);
+    --success-border: oklch(90.5% 0.093 164.15);
+    --success-text: oklch(43.2% 0.095 166.913);
+    --success-fg: oklch(43.2% 0.095 166.913);
+    --success-solid: oklch(59.6% 0.145 163.225);
+
+    --info-soft: oklch(97% 0.014 254.604);
+    --info-border: oklch(88.2% 0.059 254.128);
+    --info-text: oklch(48.8% 0.243 264.376);
+    --info-fg: oklch(42.4% 0.199 265.638);
+    --info-solid: oklch(54.6% 0.245 262.881);
+
+    --violet-soft: oklch(96.9% 0.016 293.756);
+    --violet-border: oklch(89.4% 0.057 293.283);
+    --violet-text: oklch(49.1% 0.27 292.581);
+    --violet-fg: oklch(43.2% 0.232 292.759);
+    --violet-solid: oklch(54.1% 0.281 293.009);
+
+    --neutral-soft: oklch(97% 0.001 106.424);
+    --neutral-border: oklch(92.3% 0.003 48.717);
+    --neutral-text: oklch(44.4% 0.011 73.639);
+    --neutral-fg: oklch(37.4% 0.01 67.558);
+    --neutral-solid: oklch(70.9% 0.01 56.259);
+}
+
+/*
+ * Arara à noite: fundo marrom quente (nada de azul-acinzentado), superfícies
+ * um degrau mais claras e terracota mais luminoso para manter o contraste.
+ */
+.dark {
+    color-scheme: dark;
+
+    --brand: #f0875a;
+    --brand-foreground: #1c130e;
+    --brand-soft: #3d2519;
+    --brand-panel: #7c3416;
+    --brand-panel-foreground: #fbefe6;
+
+    --background: #171210;
+    --foreground: #f2ebe3;
+    --card: #211a16;
+    --card-foreground: #f2ebe3;
+    --popover: #282019;
+    --popover-foreground: #f2ebe3;
+    --secondary: #2e2620;
+    --secondary-foreground: #ece3d9;
+    --muted: #2e2620;
+    --muted-foreground: #b5a899;
+    --accent: #342b24;
+    --accent-foreground: #f2ebe3;
+    --destructive: #f87171;
+    --destructive-foreground: #1c130e;
+    --border: #3a3029;
+    --border-strong: #56483d;
+    --input: #4a3e35;
+    --sidebar: #1c1613;
+    --overlay: rgb(0 0 0 / 0.6);
+
+    --danger-soft: #3a1b18;
+    --danger-border: #6e2c25;
+    --danger-border-strong: #9a3b31;
+    --danger-text: oklch(70.4% 0.191 22.216);
+    --danger-fg: oklch(80.8% 0.114 19.571);
+    --danger-solid: oklch(63.7% 0.237 25.331);
+    --danger-solid-foreground: #1c130e;
+
+    --warning-soft: #362711;
+    --warning-border: #6b4a16;
+    --warning-border-strong: #94661c;
+    --warning-text: oklch(82.8% 0.189 84.429);
+    --warning-fg: oklch(87.9% 0.169 91.605);
+    --warning-solid: oklch(76.9% 0.188 70.08);
+
+    --success-soft: #132b1f;
+    --success-border: #245238;
+    --success-text: oklch(76.5% 0.177 163.223);
+    --success-fg: oklch(84.5% 0.143 164.978);
+    --success-solid: oklch(69.6% 0.17 162.48);
+
+    --info-soft: #172236;
+    --info-border: #2b4272;
+    --info-text: oklch(70.7% 0.165 254.624);
+    --info-fg: oklch(80.9% 0.105 251.813);
+    --info-solid: oklch(62.3% 0.214 259.815);
+
+    --violet-soft: #241c38;
+    --violet-border: #45347a;
+    --violet-text: oklch(70.2% 0.183 293.541);
+    --violet-fg: oklch(81.1% 0.111 293.571);
+    --violet-solid: oklch(60.6% 0.25 292.717);
+
+    --neutral-soft: #2e2620;
+    --neutral-border: #463b33;
+    --neutral-text: #c4b8ab;
+    --neutral-fg: #ddd3c8;
+    --neutral-solid: #8f8276;
 }
 
 @theme inline {
@@ -53,6 +179,9 @@
     --color-primary-foreground: var(--primary-foreground);
     --color-brand: var(--brand);
     --color-brand-soft: var(--brand-soft);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-brand-panel: var(--brand-panel);
+    --color-brand-panel-foreground: var(--brand-panel-foreground);
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
     --color-muted: var(--muted);
@@ -60,10 +189,46 @@
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
     --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
     --color-border: var(--border);
+    --color-border-strong: var(--border-strong);
     --color-input: var(--input);
     --color-ring: var(--ring);
     --color-sidebar: var(--sidebar);
+    --color-overlay: var(--overlay);
+    --color-danger-soft: var(--danger-soft);
+    --color-danger-border: var(--danger-border);
+    --color-danger-border-strong: var(--danger-border-strong);
+    --color-danger-text: var(--danger-text);
+    --color-danger-fg: var(--danger-fg);
+    --color-danger-solid: var(--danger-solid);
+    --color-danger-solid-foreground: var(--danger-solid-foreground);
+    --color-warning-soft: var(--warning-soft);
+    --color-warning-border: var(--warning-border);
+    --color-warning-border-strong: var(--warning-border-strong);
+    --color-warning-text: var(--warning-text);
+    --color-warning-fg: var(--warning-fg);
+    --color-warning-solid: var(--warning-solid);
+    --color-success-soft: var(--success-soft);
+    --color-success-border: var(--success-border);
+    --color-success-text: var(--success-text);
+    --color-success-fg: var(--success-fg);
+    --color-success-solid: var(--success-solid);
+    --color-info-soft: var(--info-soft);
+    --color-info-border: var(--info-border);
+    --color-info-text: var(--info-text);
+    --color-info-fg: var(--info-fg);
+    --color-info-solid: var(--info-solid);
+    --color-violet-soft: var(--violet-soft);
+    --color-violet-border: var(--violet-border);
+    --color-violet-text: var(--violet-text);
+    --color-violet-fg: var(--violet-fg);
+    --color-violet-solid: var(--violet-solid);
+    --color-neutral-soft: var(--neutral-soft);
+    --color-neutral-border: var(--neutral-border);
+    --color-neutral-text: var(--neutral-text);
+    --color-neutral-fg: var(--neutral-fg);
+    --color-neutral-solid: var(--neutral-solid);
 }
 
 @layer base {

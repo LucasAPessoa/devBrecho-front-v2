@@ -80,7 +80,9 @@ function Secao({
 }
 
 function Erro({ children }: { children?: string }) {
-    return children ? <p className="text-sm text-red-700">{children}</p> : null;
+    return children ? (
+        <p className="text-sm text-danger-text">{children}</p>
+    ) : null;
 }
 
 export function BolsaFormDialog({

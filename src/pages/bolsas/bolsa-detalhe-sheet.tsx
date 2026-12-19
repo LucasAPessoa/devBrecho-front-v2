@@ -39,10 +39,10 @@ interface Props {
 }
 
 const DESTAQUE: Record<Bolsa["situacaoPrazo"], string> = {
-    VENCIDA: "border-red-200 bg-red-50 text-red-900",
-    VENCE_EM_BREVE: "border-amber-200 bg-amber-50 text-amber-950",
-    NO_PRAZO: "border-emerald-200 bg-emerald-50 text-emerald-950",
-    SEM_MENSAGEM: "border-stone-200 bg-stone-50 text-stone-800",
+    VENCIDA: "border-danger-border bg-danger-soft text-danger-fg",
+    VENCE_EM_BREVE: "border-warning-border bg-warning-soft text-warning-fg",
+    NO_PRAZO: "border-success-border bg-success-soft text-success-fg",
+    SEM_MENSAGEM: "border-neutral-border bg-neutral-soft text-neutral-fg",
 };
 
 export function BolsaDetalheSheet({ bolsaId, onClose, onEdit }: Props) {
@@ -244,7 +244,7 @@ function Conteudo({
                                     })
                                 }
                             >
-                                <Undo2 className="text-blue-700" /> Devolvida
+                                <Undo2 className="text-info-text" /> Devolvida
                             </Button>
                             <Button
                                 variant="outline"
@@ -256,7 +256,7 @@ function Conteudo({
                                     })
                                 }
                             >
-                                <HeartHandshake className="text-violet-700" />{" "}
+                                <HeartHandshake className="text-violet-text" />{" "}
                                 Doada
                             </Button>
                         </>
@@ -291,7 +291,7 @@ function Conteudo({
                 </div>
                 <Button
                     variant="ghost"
-                    className="w-full text-red-700 hover:bg-red-50 hover:text-red-800"
+                    className="w-full text-danger-text hover:bg-danger-soft hover:text-danger-fg"
                     onClick={() => setConfirmar(true)}
                 >
                     <Trash2 /> Excluir bolsa

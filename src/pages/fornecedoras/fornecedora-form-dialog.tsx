@@ -117,7 +117,7 @@ function Formulario({
                 </div>
             </div>
             {errors.codigo || errors.nome ? (
-                <p className="text-sm text-red-700">
+                <p className="text-sm text-danger-text">
                     {errors.codigo?.message ?? errors.nome?.message}
                 </p>
             ) : null}

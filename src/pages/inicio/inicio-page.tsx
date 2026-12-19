@@ -27,24 +27,24 @@ const ATENCAO: {
             n === 0
                 ? "Nenhuma bolsa passou do prazo."
                 : "Já passaram do prazo de 15 dias.",
-        card: "border-red-200 bg-red-50/70 hover:border-red-300",
-        numero: "text-red-700",
+        card: "border-danger-border bg-danger-soft/70 hover:border-danger-border-strong",
+        numero: "text-danger-text",
     },
     {
         situacao: "VENCE_EM_BREVE",
         campo: "vencemEmBreve",
         titulo: "Vencem em breve",
         texto: () => "Prazo acaba em 3 dias ou menos.",
-        card: "border-amber-200 bg-amber-50/70 hover:border-amber-300",
-        numero: "text-amber-800",
+        card: "border-warning-border bg-warning-soft/70 hover:border-warning-border-strong",
+        numero: "text-warning-text",
     },
     {
         situacao: "SEM_MENSAGEM",
         campo: "semMensagem",
         titulo: "Sem mensagem",
         texto: () => "A fornecedora ainda não foi avisada.",
-        card: "border-stone-200 bg-white hover:border-stone-300",
-        numero: "text-stone-800",
+        card: "border-neutral-border bg-card hover:border-border-strong",
+        numero: "text-foreground",
     },
 ];
 
@@ -121,7 +121,7 @@ export function InicioPage() {
                                         className={cn(
                                             "group flex flex-col rounded-xl border p-4 shadow-xs transition-colors sm:p-5",
                                             calmo
-                                                ? "border-border bg-card hover:border-stone-300"
+                                                ? "border-border bg-card hover:border-border-strong"
                                                 : item.card,
                                         )}
                                     >
@@ -238,7 +238,7 @@ function Resumo({
     );
     const cls = "bg-background flex flex-col justify-end rounded-lg border p-4";
     return to ? (
-        <Link to={to} className={cn(cls, "hover:border-stone-300")}>
+        <Link to={to} className={cn(cls, "hover:border-border-strong")}>
             {conteudo}
         </Link>
     ) : (

@@ -38,7 +38,7 @@ export function ChipsFiltro<T extends string>({
                             "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors",
                             selecionado
                                 ? "border-foreground bg-foreground text-background"
-                                : "bg-card hover:border-stone-300",
+                                : "bg-card hover:border-border-strong",
                         )}
                     >
                         {cor ? (

@@ -8,6 +8,7 @@ import { AppRoutes } from "@/App";
 import { AuthProvider } from "@/auth/auth-context";
 import { Toaster } from "@/components/ui/sonner";
 import { createQueryClient } from "@/lib/query-client";
+import { ThemeProvider } from "@/theme/theme-provider";
 
 const queryClient = createQueryClient();
 const root = document.getElementById("root");
@@ -15,18 +16,20 @@ if (!root) throw new Error("#root não encontrado");
 
 createRoot(root).render(
     <StrictMode>
-        <QueryClientProvider client={queryClient}>
-            <BrowserRouter
-                future={{
-                    v7_startTransition: true,
-                    v7_relativeSplatPath: true,
-                }}
-            >
-                <AuthProvider>
-                    <AppRoutes />
-                </AuthProvider>
-            </BrowserRouter>
-            <Toaster position="top-center" />
-        </QueryClientProvider>
+        <ThemeProvider>
+            <QueryClientProvider client={queryClient}>
+                <BrowserRouter
+                    future={{
+                        v7_startTransition: true,
+                        v7_relativeSplatPath: true,
+                    }}
+                >
+                    <AuthProvider>
+                        <AppRoutes />
+                    </AuthProvider>
+                </BrowserRouter>
+                <Toaster position="top-center" />
+            </QueryClientProvider>
+        </ThemeProvider>
     </StrictMode>,
 );

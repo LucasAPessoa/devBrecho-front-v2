@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 
 import { AuthProvider } from "@/auth/auth-context";
+import { ThemeProvider } from "@/theme/theme-provider";
 
 let ultimaLocalizacao = "";
 
@@ -29,19 +30,21 @@ export function renderApp(
         },
     });
     return render(
-        <QueryClientProvider client={queryClient}>
-            <MemoryRouter
-                initialEntries={[rota]}
-                future={{
-                    v7_startTransition: true,
-                    v7_relativeSplatPath: true,
-                }}
-            >
-                <AuthProvider>
-                    {ui}
-                    <Localizacao />
-                </AuthProvider>
-            </MemoryRouter>
-        </QueryClientProvider>,
+        <ThemeProvider>
+            <QueryClientProvider client={queryClient}>
+                <MemoryRouter
+                    initialEntries={[rota]}
+                    future={{
+                        v7_startTransition: true,
+                        v7_relativeSplatPath: true,
+                    }}
+                >
+                    <AuthProvider>
+                        {ui}
+                        <Localizacao />
+                    </AuthProvider>
+                </MemoryRouter>
+            </QueryClientProvider>
+        </ThemeProvider>,
     );
 }

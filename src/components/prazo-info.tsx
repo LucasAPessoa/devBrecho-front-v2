@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 import type { Bolsa } from "@/types/api";
 
 const TONE: Record<Bolsa["situacaoPrazo"], string> = {
-    VENCIDA: "text-red-700",
-    VENCE_EM_BREVE: "text-amber-800",
+    VENCIDA: "text-danger-text",
+    VENCE_EM_BREVE: "text-warning-text",
     NO_PRAZO: "text-foreground",
     SEM_MENSAGEM: "text-muted-foreground",
 };

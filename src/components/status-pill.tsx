@@ -25,26 +25,26 @@ export const SITUACAO_META: Record<SituacaoPrazo, PillMeta> = {
     VENCIDA: {
         label: "Vencida",
         icon: CircleAlert,
-        tone: "bg-red-50 text-red-800 ring-red-200",
-        dot: "bg-red-600",
+        tone: "bg-danger-soft text-danger-fg ring-danger-border",
+        dot: "bg-danger-solid",
     },
     VENCE_EM_BREVE: {
         label: "Vence em breve",
         icon: Hourglass,
-        tone: "bg-amber-50 text-amber-900 ring-amber-200",
-        dot: "bg-amber-500",
+        tone: "bg-warning-soft text-warning-fg ring-warning-border",
+        dot: "bg-warning-solid",
     },
     NO_PRAZO: {
         label: "No prazo",
         icon: CircleCheck,
-        tone: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-        dot: "bg-emerald-600",
+        tone: "bg-success-soft text-success-fg ring-success-border",
+        dot: "bg-success-solid",
     },
     SEM_MENSAGEM: {
         label: "Sem mensagem",
         icon: MessageCircleDashed,
-        tone: "bg-stone-100 text-stone-700 ring-stone-200",
-        dot: "bg-stone-400",
+        tone: "bg-neutral-soft text-neutral-fg ring-neutral-border",
+        dot: "bg-neutral-solid",
     },
 };
 
@@ -52,22 +52,22 @@ export const STATUS_META: Record<Exclude<BolsaStatus, "ATIVA">, PillMeta> = {
     DEVOLVIDA: {
         label: "Devolvida",
         icon: Undo2,
-        tone: "bg-blue-50 text-blue-800 ring-blue-200",
-        dot: "bg-blue-600",
+        tone: "bg-info-soft text-info-fg ring-info-border",
+        dot: "bg-info-solid",
     },
     DOADA: {
         label: "Doada",
         icon: HeartHandshake,
-        tone: "bg-violet-50 text-violet-800 ring-violet-200",
-        dot: "bg-violet-600",
+        tone: "bg-violet-soft text-violet-fg ring-violet-border",
+        dot: "bg-violet-solid",
     },
 };
 
 const ARQUIVADA_META: PillMeta = {
     label: "Arquivada",
     icon: Archive,
-    tone: "bg-white text-stone-600 ring-stone-300",
-    dot: "bg-stone-400",
+    tone: "bg-card text-neutral-text ring-border-strong",
+    dot: "bg-neutral-solid",
 };
 
 interface PillProps {

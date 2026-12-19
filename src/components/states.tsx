@@ -54,13 +54,15 @@ export function ErrorState({
         <div
             role="alert"
             className={cn(
-                "flex flex-col items-center justify-center rounded-xl border border-red-200 bg-red-50/60 px-6 py-10 text-center",
+                "flex flex-col items-center justify-center rounded-xl border border-danger-border bg-danger-soft/60 px-6 py-10 text-center",
                 className,
             )}
         >
-            <CircleAlert aria-hidden className="mb-3 size-8 text-red-700" />
-            <p className="font-semibold text-red-900">Não deu para carregar</p>
-            <p className="mt-1 max-w-sm text-sm text-red-800">
+            <CircleAlert aria-hidden className="mb-3 size-8 text-danger-text" />
+            <p className="font-semibold text-danger-fg">
+                Não deu para carregar
+            </p>
+            <p className="mt-1 max-w-sm text-sm text-danger-fg">
                 {getErrorMessage(error)}
             </p>
             {onRetry ? (

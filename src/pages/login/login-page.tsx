@@ -50,9 +50,9 @@ export function LoginPage() {
 
     return (
         <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-            <section className="bg-brand relative hidden overflow-hidden p-12 text-white lg:flex lg:flex-col lg:justify-between">
+            <section className="bg-brand-panel text-brand-panel-foreground relative hidden overflow-hidden p-12 lg:flex lg:flex-col lg:justify-between">
                 <div className="flex items-center gap-2.5">
-                    <span className="flex size-9 items-center justify-center rounded-[10px] bg-white/15 font-semibold">
+                    <span className="flex size-9 items-center justify-center rounded-[10px] bg-brand-panel-foreground/15 font-semibold">
                         dB
                     </span>
                     <span className="text-lg font-semibold">devBrecho</span>
@@ -61,17 +61,17 @@ export function LoginPage() {
                     <p className="text-4xl leading-tight font-semibold tracking-tight text-balance">
                         Cada bolsa no lugar, cada prazo à vista.
                     </p>
-                    <p className="mt-4 text-base text-white/85">
+                    <p className="mt-4 text-base text-brand-panel-foreground/85">
                         Controle das bolsas em consignação: o que venceu, o que
                         vence logo e o que está tranquilo, em uma olhada.
                     </p>
                 </div>
-                <p className="text-sm text-white/70">
+                <p className="text-sm text-brand-panel-foreground/70">
                     Uso interno da equipe do brechó.
                 </p>
                 <div
                     aria-hidden
-                    className="pointer-events-none absolute -right-24 -bottom-24 size-96 rounded-full border-[48px] border-white/10"
+                    className="pointer-events-none absolute -right-24 -bottom-24 size-96 rounded-full border-[48px] border-brand-panel-foreground/10"
                 />
             </section>
 
@@ -102,7 +102,7 @@ export function LoginPage() {
                                 {...form.register("email")}
                             />
                             {errors.email ? (
-                                <p className="text-sm text-red-700">
+                                <p className="text-sm text-danger-text">
                                     {errors.email.message}
                                 </p>
                             ) : null}
@@ -117,7 +117,7 @@ export function LoginPage() {
                                 {...form.register("senha")}
                             />
                             {errors.senha ? (
-                                <p className="text-sm text-red-700">
+                                <p className="text-sm text-danger-text">
                                     {errors.senha.message}
                                 </p>
                             ) : null}
@@ -126,7 +126,7 @@ export function LoginPage() {
                         {erro ? (
                             <div
                                 role="alert"
-                                className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800"
+                                className="flex items-start gap-2 rounded-lg border border-danger-border bg-danger-soft px-3 py-2.5 text-sm text-danger-fg"
                             >
                                 <CircleAlert
                                     aria-hidden

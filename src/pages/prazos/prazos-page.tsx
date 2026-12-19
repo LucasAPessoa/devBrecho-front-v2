@@ -41,9 +41,9 @@ import {
 
 /** Cor do texto relativo ("venceu há 4 dias") no cabeçalho do grupo. */
 const TOM_RELATIVO: Record<SituacaoPrazo, string> = {
-    VENCIDA: "text-red-700",
-    VENCE_EM_BREVE: "text-amber-800",
-    NO_PRAZO: "text-emerald-800",
+    VENCIDA: "text-danger-text",
+    VENCE_EM_BREVE: "text-warning-text",
+    NO_PRAZO: "text-success-text",
     SEM_MENSAGEM: "text-muted-foreground",
 };
 
@@ -442,7 +442,7 @@ function AcoesPrazo({
                 aria-label={`Marcar bolsa de ${nome} como devolvida`}
                 title="Marcar como devolvida"
             >
-                <Undo2 className="text-blue-700" /> Devolvida
+                <Undo2 className="text-info-text" /> Devolvida
             </Button>
             <Button
                 variant="ghost"
@@ -453,7 +453,7 @@ function AcoesPrazo({
                 aria-label={`Marcar bolsa de ${nome} como doada`}
                 title="Marcar como doada"
             >
-                <HeartHandshake className="text-violet-700" /> Doada
+                <HeartHandshake className="text-violet-text" /> Doada
             </Button>
             <Button
                 variant="ghost"

@@ -11,6 +11,7 @@ import { NavLink, Outlet } from "react-router-dom";
 
 import { useAuth } from "@/auth/auth-context";
 import { BrandMark } from "@/components/layout/brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
     Popover,
@@ -96,7 +97,7 @@ export function AppShell() {
                                     "group flex h-10 items-center gap-3 rounded-lg px-3 text-[15px] font-medium transition-colors",
                                     isActive
                                         ? "bg-brand-soft text-brand"
-                                        : "text-stone-600 hover:bg-accent hover:text-foreground",
+                                        : "text-neutral-text hover:bg-accent hover:text-foreground",
                                 )
                             }
                         >
@@ -104,7 +105,7 @@ export function AppShell() {
                             <span className="flex-1">{item.label}</span>
                             {item.to === "/prazos" && vencidas > 0 ? (
                                 <span
-                                    className="rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-semibold text-white tabular-nums"
+                                    className="rounded-full bg-danger-solid px-2 py-0.5 text-[11px] font-semibold text-danger-solid-foreground tabular-nums"
                                     title={`${vencidas} vencidas`}
                                 >
                                     {vencidas}
@@ -114,6 +115,7 @@ export function AppShell() {
                     ))}
                 </nav>
                 <div className="border-t p-3">
+                    <ThemeToggle className="mb-2" />
                     <div className="flex items-center gap-3 rounded-lg px-2 py-2">
                         <Avatar nome={user?.nome} />
                         <div className="min-w-0 flex-1">
@@ -157,6 +159,7 @@ export function AppShell() {
                         <p className="text-muted-foreground mb-3 truncate text-xs">
                             {user?.email}
                         </p>
+                        <ThemeToggle className="mb-3" />
                         <Button
                             variant="outline"
                             className="w-full"
@@ -187,7 +190,9 @@ export function AppShell() {
                         className={({ isActive }) =>
                             cn(
                                 "relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium",
-                                isActive ? "text-brand" : "text-stone-500",
+                                isActive
+                                    ? "text-brand"
+                                    : "text-muted-foreground",
                             )
                         }
                     >
@@ -205,7 +210,7 @@ export function AppShell() {
                                     {item.short}
                                 </span>
                                 {item.to === "/prazos" && vencidas > 0 ? (
-                                    <span className="absolute top-1.5 left-1/2 ml-3 min-w-4 rounded-full bg-red-600 px-1 text-center text-[10px] leading-4 font-semibold text-white">
+                                    <span className="absolute top-1.5 left-1/2 ml-3 min-w-4 rounded-full bg-danger-solid px-1 text-center text-[10px] leading-4 font-semibold text-danger-solid-foreground">
                                         {vencidas}
                                     </span>
                                 ) : null}

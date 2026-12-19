@@ -101,7 +101,7 @@ export function FornecedoraDetalhePage() {
                         </Button>
                         <Button
                             variant="ghost"
-                            className="text-red-700 hover:bg-red-50 hover:text-red-800"
+                            className="text-danger-text hover:bg-danger-soft hover:text-danger-fg"
                             onClick={() => setConfirmar(true)}
                         >
                             <Trash2 /> Excluir
@@ -121,7 +121,7 @@ export function FornecedoraDetalhePage() {
                     {bolsa ? (
                         <Link
                             to={`/bolsas?bolsa=${bolsa.id}`}
-                            className="bg-card block rounded-xl border p-5 shadow-xs transition-colors hover:border-stone-300"
+                            className="bg-card block rounded-xl border p-5 shadow-xs transition-colors hover:border-border-strong"
                         >
                             <div className="flex items-start justify-between gap-3">
                                 <div>

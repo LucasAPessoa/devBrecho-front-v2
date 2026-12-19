@@ -27,7 +27,7 @@ const CommandDialog = ({
 }: React.ComponentProps<typeof CommandPrimitive.Dialog>) => {
     return (
         <CommandPrimitive.Dialog
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 px-4 py-24 sm:px-10 md:px-20 lg:px-44 xl:px-56"
+            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-overlay px-4 py-24 sm:px-10 md:px-20 lg:px-44 xl:px-56"
             {...props}
         >
             <CommandPrimitive.Input className="sr-only" />

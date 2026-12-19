@@ -5,10 +5,10 @@ import { BolsaPills, SituacaoPill, StatusPill } from "@/components/status-pill";
 import type { SituacaoPrazo } from "@/types/api";
 
 const situacoes: [SituacaoPrazo, string, string][] = [
-    ["VENCIDA", "Vencida", "bg-red-50"],
-    ["VENCE_EM_BREVE", "Vence em breve", "bg-amber-50"],
-    ["NO_PRAZO", "No prazo", "bg-emerald-50"],
-    ["SEM_MENSAGEM", "Sem mensagem", "bg-stone-100"],
+    ["VENCIDA", "Vencida", "bg-danger-soft"],
+    ["VENCE_EM_BREVE", "Vence em breve", "bg-warning-soft"],
+    ["NO_PRAZO", "No prazo", "bg-success-soft"],
+    ["SEM_MENSAGEM", "Sem mensagem", "bg-neutral-soft"],
 ];
 
 describe("pills de status", () => {
@@ -29,8 +29,8 @@ describe("pills de status", () => {
                 <StatusPill status="DOADA" />
             </>,
         );
-        expect(screen.getByText("Devolvida")).toHaveClass("bg-blue-50");
-        expect(screen.getByText("Doada")).toHaveClass("bg-violet-50");
+        expect(screen.getByText("Devolvida")).toHaveClass("bg-info-soft");
+        expect(screen.getByText("Doada")).toHaveClass("bg-violet-soft");
     });
 
     it("bolsa que não está ativa mostra o destino, não a situação do prazo", () => {

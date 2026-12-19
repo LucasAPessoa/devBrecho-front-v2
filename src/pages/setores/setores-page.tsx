@@ -108,7 +108,7 @@ export function SetoresPage() {
                                 <Button
                                     variant="ghost"
                                     size="icon-sm"
-                                    className="text-red-700 hover:bg-red-50 hover:text-red-800"
+                                    className="text-danger-text hover:bg-danger-soft hover:text-danger-fg"
                                     onClick={() => setExcluindo(setor)}
                                     aria-label={`Excluir ${setor.nome}`}
                                     title="Excluir"
@@ -217,7 +217,9 @@ function SetorForm({
                     aria-invalid={!!erro}
                     {...form.register("nome")}
                 />
-                {erro ? <p className="text-sm text-red-700">{erro}</p> : null}
+                {erro ? (
+                    <p className="text-sm text-danger-text">{erro}</p>
+                ) : null}
             </div>
             <DialogFooter>
                 <Button

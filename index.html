@@ -5,6 +5,25 @@
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#FAF7F2" />
+        <script>
+            // Tema antes do React (sem flash). Espelha src/lib/theme.ts.
+            (() => {
+                let pref = null;
+                try {
+                    pref = localStorage.getItem("devbrecho.tema");
+                } catch {}
+                const dark =
+                    pref === "dark" ||
+                    (pref !== "light" &&
+                        !!window.matchMedia &&
+                        window.matchMedia("(prefers-color-scheme: dark)").matches);
+                const root = document.documentElement;
+                root.classList.toggle("dark", dark);
+                root.style.colorScheme = dark ? "dark" : "light";
+                const meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute("content", dark ? "#171210" : "#FAF7F2");
+            })();
+        </script>
         <title>devBrecho</title>
     </head>
     <body>
