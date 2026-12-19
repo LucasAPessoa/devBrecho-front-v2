@@ -168,7 +168,7 @@ export function InicioPage() {
                         </div>
                     </section>
 
-                    <div className="grid gap-4 lg:grid-cols-[1fr_1.6fr]">
+                    <div className="grid gap-4 lg:grid-cols-[1fr_1.6fr] lg:items-start">
                         <Painel title="Em consignação agora">
                             <div className="grid flex-1 grid-cols-2 gap-3">
                                 <Resumo
@@ -246,6 +246,8 @@ function Resumo({
     );
 }
 
+const MAX_SETORES = 8;
+
 function BarrasPorSetor({
     porSetor,
     loading,
@@ -262,46 +264,69 @@ function BarrasPorSetor({
             </div>
         );
     }
-    const linhas = [...(porSetor ?? [])].sort((a, b) => b.bolsas - a.bolsas);
-    if (linhas.length === 0) {
+    const comBolsas = [...(porSetor ?? [])]
+        .filter((l) => l.bolsas > 0)
+        .sort((a, b) => b.bolsas - a.bolsas);
+    // Com muitos setores a lista vira um paredão: mostra os maiores e resume o resto.
+    const linhas = comBolsas.slice(0, MAX_SETORES);
+    const restantes = comBolsas.length - linhas.length;
+    if ((porSetor ?? []).length === 0) {
         return (
             <p className="text-muted-foreground text-sm">
                 Nenhum setor cadastrado ainda.
             </p>
         );
     }
+    if (linhas.length === 0) {
+        return (
+            <p className="text-muted-foreground text-sm">
+                Nenhuma bolsa em andamento nos setores.
+            </p>
+        );
+    }
     const max = Math.max(1, ...linhas.map((l) => l.bolsas));
     return (
-        <ul className="space-y-3.5">
-            {linhas.map((linha) => (
-                <li key={linha.setorId}>
-                    <Link
-                        to={`/bolsas?setorId=${linha.setorId}`}
-                        className="group block"
-                    >
-                        <span className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
-                            <span className="truncate font-medium group-hover:underline">
-                                {linha.nome}
+        <>
+            <ul className="space-y-3.5">
+                {linhas.map((linha) => (
+                    <li key={linha.setorId}>
+                        <Link
+                            to={`/bolsas?setorId=${linha.setorId}`}
+                            className="group block"
+                        >
+                            <span className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
+                                <span className="truncate font-medium group-hover:underline">
+                                    {linha.nome}
+                                </span>
+                                <span className="text-muted-foreground shrink-0 tabular-nums">
+                                    <strong className="text-foreground font-semibold">
+                                        {linha.bolsas}
+                                    </strong>{" "}
+                                    {linha.bolsas === 1 ? "bolsa" : "bolsas"} ·{" "}
+                                    {linha.pecas} peças
+                                </span>
                             </span>
-                            <span className="text-muted-foreground shrink-0 tabular-nums">
-                                <strong className="text-foreground font-semibold">
-                                    {linha.bolsas}
-                                </strong>{" "}
-                                {linha.bolsas === 1 ? "bolsa" : "bolsas"} ·{" "}
-                                {linha.pecas} peças
+                            <span className="bg-muted block h-2.5 overflow-hidden rounded-full">
+                                <span
+                                    className="bg-brand block h-full rounded-full"
+                                    style={{
+                                        width: `${(linha.bolsas / max) * 100}%`,
+                                    }}
+                                />
                             </span>
-                        </span>
-                        <span className="bg-muted block h-2.5 overflow-hidden rounded-full">
-                            <span
-                                className="bg-brand block h-full rounded-full"
-                                style={{
-                                    width: `${(linha.bolsas / max) * 100}%`,
-                                }}
-                            />
-                        </span>
-                    </Link>
-                </li>
-            ))}
-        </ul>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+            {restantes > 0 && (
+                <Link
+                    to="/setores"
+                    className="text-muted-foreground hover:text-foreground mt-4 block text-sm hover:underline"
+                >
+                    e mais {restantes} {restantes === 1 ? "setor" : "setores"}{" "}
+                    com bolsas
+                </Link>
+            )}
+        </>
     );
 }
