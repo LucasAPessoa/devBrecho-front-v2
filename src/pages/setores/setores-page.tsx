@@ -1,5 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Layers, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+    EyeOff,
+    Layers,
+    Loader2,
+    Pencil,
+    Plus,
+    RotateCcw,
+    Trash2,
+} from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
@@ -20,8 +28,13 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useExcluirSetor, useSalvarSetor } from "@/hooks/mutations";
+import {
+    useAlterarAtivoSetor,
+    useExcluirSetor,
+    useSalvarSetor,
+} from "@/hooks/mutations";
 import { useSetores } from "@/hooks/queries";
+import { cn } from "@/lib/utils";
 import type { SetorComContagem } from "@/types/api";
 
 export function SetoresPage() {
@@ -30,7 +43,13 @@ export function SetoresPage() {
         null,
     );
     const [excluindo, setExcluindo] = useState<SetorComContagem | null>(null);
+    const [desativando, setDesativando] = useState<SetorComContagem | null>(
+        null,
+    );
     const excluir = useExcluirSetor();
+    const alterarAtivo = useAlterarAtivoSetor();
+    const ativos = (data ?? []).filter((s) => s.ativo);
+    const desativados = (data ?? []).filter((s) => !s.ativo);
 
     return (
         <>
@@ -64,67 +83,89 @@ export function SetoresPage() {
                     }
                 />
             ) : (
-                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {data.map((setor) => (
-                        <li
-                            key={setor.id}
-                            className="bg-card flex items-center gap-4 rounded-xl border p-4 shadow-xs"
-                        >
-                            <span className="bg-brand-soft text-brand flex size-11 shrink-0 items-center justify-center rounded-lg">
-                                <Layers aria-hidden className="size-5" />
-                            </span>
-                            <div className="min-w-0 flex-1">
-                                <p className="truncate font-semibold">
-                                    {setor.nome}
-                                </p>
-                                {setor.bolsasAtivas > 0 ? (
-                                    <Link
-                                        to={`/bolsas?setorId=${setor.id}`}
-                                        className="text-muted-foreground hover:text-foreground text-sm hover:underline"
-                                    >
-                                        <strong className="text-foreground tabular-nums">
-                                            {setor.bolsasAtivas}
-                                        </strong>{" "}
-                                        {setor.bolsasAtivas === 1
-                                            ? "bolsa ativa"
-                                            : "bolsas ativas"}
-                                    </Link>
-                                ) : (
-                                    <p className="text-muted-foreground text-sm">
-                                        Vazio
-                                    </p>
-                                )}
-                            </div>
-                            <div className="flex">
-                                <Button
-                                    variant="ghost"
-                                    size="icon-sm"
-                                    onClick={() => setForm({ setor })}
-                                    aria-label={`Renomear ${setor.nome}`}
-                                    title="Renomear"
-                                >
-                                    <Pencil />
-                                </Button>
-                                <Button
-                                    variant="ghost"
-                                    size="icon-sm"
-                                    className="text-danger-text hover:bg-danger-soft hover:text-danger-fg"
-                                    onClick={() => setExcluindo(setor)}
-                                    aria-label={`Excluir ${setor.nome}`}
-                                    title="Excluir"
-                                >
-                                    <Trash2 />
-                                </Button>
-                            </div>
-                        </li>
-                    ))}
-                </ul>
+                <div className="space-y-8">
+                    {ativos.length > 0 ? (
+                        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                            {ativos.map((setor) => (
+                                <SetorCard
+                                    key={setor.id}
+                                    setor={setor}
+                                    onRenomear={() => setForm({ setor })}
+                                    onDesativar={() => setDesativando(setor)}
+                                    onExcluir={() => setExcluindo(setor)}
+                                />
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="text-muted-foreground text-sm">
+                            Todos os setores estão desativados. Reative um
+                            abaixo ou crie um novo para cadastrar bolsas.
+                        </p>
+                    )}
+
+                    {desativados.length > 0 ? (
+                        <section aria-labelledby="titulo-desativados">
+                            <h2
+                                id="titulo-desativados"
+                                className="text-muted-foreground mb-1 text-xs font-semibold tracking-wider uppercase"
+                            >
+                                Desativados · {desativados.length}
+                            </h2>
+                            <p className="text-muted-foreground mb-3 text-sm">
+                                Não aparecem ao cadastrar ou mudar uma bolsa de
+                                setor. As bolsas que já estão neles continuam
+                                lá.
+                            </p>
+                            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                                {desativados.map((setor) => (
+                                    <SetorCard
+                                        key={setor.id}
+                                        setor={setor}
+                                        onRenomear={() => setForm({ setor })}
+                                        onReativar={() =>
+                                            alterarAtivo.mutate({
+                                                id: setor.id,
+                                                ativo: true,
+                                            })
+                                        }
+                                        reativando={
+                                            alterarAtivo.isPending &&
+                                            alterarAtivo.variables?.id ===
+                                                setor.id
+                                        }
+                                        onExcluir={() => setExcluindo(setor)}
+                                    />
+                                ))}
+                            </ul>
+                        </section>
+                    ) : null}
+                </div>
             )}
 
             <SetorFormDialog
                 open={form !== null}
                 setor={form?.setor ?? null}
                 onOpenChange={(open) => !open && setForm(null)}
+            />
+            <ConfirmDialog
+                open={desativando !== null}
+                onOpenChange={(open) => !open && setDesativando(null)}
+                title={`Desativar o setor ${desativando?.nome ?? ""}?`}
+                description={
+                    desativando && desativando.bolsasAtivas > 0
+                        ? `Ele deixa de aparecer ao cadastrar bolsas. As ${desativando.bolsasAtivas} bolsa(s) que estão nele continuam lá até alguém mudar o setor. Dá para reativar depois.`
+                        : "Ele deixa de aparecer ao cadastrar ou mudar bolsas de setor. Dá para reativar depois."
+                }
+                confirmLabel="Desativar setor"
+                pending={alterarAtivo.isPending}
+                pendingLabel="Desativando…"
+                onConfirm={() =>
+                    desativando &&
+                    alterarAtivo.mutate(
+                        { id: desativando.id, ativo: false },
+                        { onSettled: () => setDesativando(null) },
+                    )
+                }
             />
             <ConfirmDialog
                 open={excluindo !== null}
@@ -145,6 +186,115 @@ export function SetoresPage() {
                 }
             />
         </>
+    );
+}
+
+function SetorCard({
+    setor,
+    onRenomear,
+    onDesativar,
+    onReativar,
+    reativando = false,
+    onExcluir,
+}: {
+    setor: SetorComContagem;
+    onRenomear: () => void;
+    onDesativar?: () => void;
+    onReativar?: () => void;
+    reativando?: boolean;
+    onExcluir: () => void;
+}) {
+    return (
+        <li
+            className={cn(
+                "flex items-center gap-4 rounded-xl border p-4",
+                setor.ativo ? "bg-card shadow-xs" : "bg-muted/40 border-dashed",
+            )}
+        >
+            <span
+                className={cn(
+                    "flex size-11 shrink-0 items-center justify-center rounded-lg",
+                    setor.ativo
+                        ? "bg-brand-soft text-brand"
+                        : "bg-muted text-muted-foreground",
+                )}
+            >
+                <Layers aria-hidden className="size-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+                <p
+                    className={cn(
+                        "truncate font-semibold",
+                        !setor.ativo && "text-muted-foreground",
+                    )}
+                >
+                    {setor.nome}
+                </p>
+                {setor.bolsasAtivas > 0 ? (
+                    <Link
+                        to={`/bolsas?setorId=${setor.id}`}
+                        className="text-muted-foreground hover:text-foreground text-sm hover:underline"
+                    >
+                        <strong className="text-foreground tabular-nums">
+                            {setor.bolsasAtivas}
+                        </strong>{" "}
+                        {setor.bolsasAtivas === 1
+                            ? "bolsa ativa"
+                            : "bolsas ativas"}
+                    </Link>
+                ) : (
+                    <p className="text-muted-foreground text-sm">Vazio</p>
+                )}
+            </div>
+            <div className="flex items-center">
+                {onReativar ? (
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={onReativar}
+                        disabled={reativando}
+                        aria-label={`Reativar ${setor.nome}`}
+                    >
+                        {reativando ? (
+                            <Loader2 className="animate-spin" />
+                        ) : (
+                            <RotateCcw />
+                        )}
+                        Reativar
+                    </Button>
+                ) : null}
+                <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    onClick={onRenomear}
+                    aria-label={`Renomear ${setor.nome}`}
+                    title="Renomear"
+                >
+                    <Pencil />
+                </Button>
+                {onDesativar ? (
+                    <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        onClick={onDesativar}
+                        aria-label={`Desativar ${setor.nome}`}
+                        title="Desativar"
+                    >
+                        <EyeOff />
+                    </Button>
+                ) : null}
+                <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    className="text-danger-text hover:bg-danger-soft hover:text-danger-fg"
+                    onClick={onExcluir}
+                    aria-label={`Excluir ${setor.nome}`}
+                    title="Excluir"
+                >
+                    <Trash2 />
+                </Button>
+            </div>
+        </li>
     );
 }
 

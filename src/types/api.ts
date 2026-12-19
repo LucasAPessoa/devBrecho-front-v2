@@ -46,6 +46,8 @@ export interface Setor {
 }
 
 export interface SetorComContagem extends Setor {
+    /** Desativado: fica fora da escolha ao cadastrar ou mudar bolsa de setor. */
+    ativo: boolean;
     bolsasAtivas: number;
 }
 

@@ -19,7 +19,12 @@ import {
     criarFornecedora,
     excluirFornecedora,
 } from "@/services/fornecedoras";
-import { atualizarSetor, criarSetor, excluirSetor } from "@/services/setores";
+import {
+    alterarAtivoSetor,
+    atualizarSetor,
+    criarSetor,
+    excluirSetor,
+} from "@/services/setores";
 import type {
     BolsaInput,
     BolsaStatus,
@@ -163,6 +168,19 @@ export function useSalvarSetor() {
         onSuccess: async (_s, { id }) => {
             await invalidarDados(qc);
             toast.success(id ? "Setor renomeado." : "Setor criado.");
+        },
+        onError,
+    });
+}
+
+export function useAlterarAtivoSetor() {
+    const qc = useQueryClient();
+    return useMutation({
+        mutationFn: ({ id, ativo }: { id: number; ativo: boolean }) =>
+            alterarAtivoSetor(id, ativo),
+        onSuccess: async (_s, { ativo }) => {
+            await invalidarDados(qc);
+            toast.success(ativo ? "Setor reativado." : "Setor desativado.");
         },
         onError,
     });

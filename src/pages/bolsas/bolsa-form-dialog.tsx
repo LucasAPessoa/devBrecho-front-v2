@@ -27,6 +27,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAtualizarBolsa, useCriarBolsa } from "@/hooks/mutations";
 import { useFornecedoras, useSetores } from "@/hooks/queries";
 import { hojeISO } from "@/lib/format";
+import { nomeComSituacao, setoresParaEscolha } from "@/lib/setores";
 import type { Bolsa, BolsaInput } from "@/types/api";
 
 const schema = z.object({
@@ -232,12 +233,15 @@ function BolsaForm({
                                             <SelectValue placeholder="Escolha o setor" />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            {(setores.data ?? []).map((s) => (
+                                            {setoresParaEscolha(
+                                                setores.data ?? [],
+                                                bolsa?.setor.id,
+                                            ).map((s) => (
                                                 <SelectItem
                                                     key={s.id}
                                                     value={String(s.id)}
                                                 >
-                                                    {s.nome}
+                                                    {nomeComSituacao(s)}
                                                 </SelectItem>
                                             ))}
                                         </SelectContent>

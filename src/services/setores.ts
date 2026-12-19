@@ -19,6 +19,14 @@ export async function atualizarSetor(
     return data;
 }
 
+export async function alterarAtivoSetor(
+    id: number,
+    ativo: boolean,
+): Promise<Setor> {
+    const { data } = await api.patch<Setor>(`/setores/${id}/ativo`, { ativo });
+    return data;
+}
+
 export async function excluirSetor(id: number): Promise<void> {
     await api.delete(`/setores/${id}`);
 }

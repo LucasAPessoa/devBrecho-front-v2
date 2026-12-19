@@ -24,6 +24,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useBolsas, useSetores } from "@/hooks/queries";
 import { useDebounced } from "@/hooks/use-debounced";
 import { formatData } from "@/lib/format";
+import { nomeComSituacao } from "@/lib/setores";
 import { cn } from "@/lib/utils";
 import type { Bolsa } from "@/types/api";
 import { BolsaDetalheSheet } from "./bolsa-detalhe-sheet";
@@ -146,7 +147,7 @@ export function BolsasPage() {
                                 </SelectItem>
                                 {(setores.data ?? []).map((s) => (
                                     <SelectItem key={s.id} value={String(s.id)}>
-                                        {s.nome}
+                                        {nomeComSituacao(s)}
                                     </SelectItem>
                                 ))}
                             </SelectContent>

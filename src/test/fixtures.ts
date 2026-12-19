@@ -1,8 +1,8 @@
 import type { Bolsa, SetorComContagem } from "@/types/api";
 
 export const setores: SetorComContagem[] = [
-    { id: 1, nome: "Arara A", bolsasAtivas: 2 },
-    { id: 2, nome: "Prateleira 2", bolsasAtivas: 2 },
+    { id: 1, nome: "Arara A", ativo: true, bolsasAtivas: 2 },
+    { id: 2, nome: "Prateleira 2", ativo: true, bolsasAtivas: 2 },
 ];
 
 function bolsa(parcial: Partial<Bolsa> & Pick<Bolsa, "id">): Bolsa {
