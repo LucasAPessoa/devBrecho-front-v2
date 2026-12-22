@@ -1,13 +1,18 @@
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { setToken } from "@/lib/auth-storage";
+import { exportarEstante } from "@/lib/exportar-estante";
 import { BolsasPage } from "@/pages/bolsas/bolsas-page";
 import { bolsas, setores } from "@/test/fixtures";
 import { mockApi } from "@/test/mock-api";
 import { localizacaoAtual, renderApp } from "@/test/render";
+
+vi.mock("@/lib/exportar-estante", () => ({
+    exportarEstante: vi.fn(async (lista: unknown[]) => lista.length),
+}));
 
 function renderBolsas(rota = "/bolsas") {
     setToken("jwt");
@@ -95,5 +100,23 @@ describe("Lista de bolsas", () => {
         expect(
             screen.getByRole("button", { name: "Limpar filtros" }),
         ).toBeInTheDocument();
+    });
+
+    it("Exportar estante busca só ativas não arquivadas, ignorando os filtros da tela", async () => {
+        const chamadas = renderBolsas("/bolsas?setorId=2&situacao=VENCIDA");
+        await screen.findByRole("table");
+
+        const user = userEvent.setup();
+        await user.click(
+            screen.getByRole("button", { name: /Exportar estante/ }),
+        );
+
+        await vi.waitFor(() => expect(exportarEstante).toHaveBeenCalled());
+        const exportacao = chamadas.at(-1);
+        expect(exportacao?.params).toEqual({
+            status: "ATIVA",
+            arquivadas: "false",
+        });
+        expect(vi.mocked(exportarEstante).mock.calls[0]?.[0]).toHaveLength(5);
     });
 });
