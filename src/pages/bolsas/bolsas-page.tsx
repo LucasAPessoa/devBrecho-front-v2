@@ -1,6 +1,14 @@
-import { ChevronRight, Plus, SearchX, ShoppingBag } from "lucide-react";
+import {
+    ChevronRight,
+    Download,
+    Loader2,
+    Plus,
+    SearchX,
+    ShoppingBag,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 
 import { BuscaInput } from "@/components/busca-input";
 import { ChipsFiltro } from "@/components/chips-filtro";
@@ -23,9 +31,11 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useBolsas, useSetores } from "@/hooks/queries";
 import { useDebounced } from "@/hooks/use-debounced";
-import { formatData } from "@/lib/format";
+import { exportarEstante } from "@/lib/exportar-estante";
+import { formatData, hojeISO } from "@/lib/format";
 import { nomeComSituacao } from "@/lib/setores";
 import { cn } from "@/lib/utils";
+import { listarBolsas } from "@/services/bolsas";
 import type { Bolsa } from "@/types/api";
 import { BolsaDetalheSheet } from "./bolsa-detalhe-sheet";
 import { BolsaFormDialog } from "./bolsa-form-dialog";
@@ -57,6 +67,29 @@ export function BolsasPage() {
     const fornecedoraInicial = Number(params.get("fornecedoraId")) || undefined;
 
     const [editando, setEditando] = useState<Bolsa | null>(null);
+    const [exportando, setExportando] = useState(false);
+
+    // Busca no servidor, sem os filtros da tela: a exportação é sempre a
+    // estante inteira (ativas e não arquivadas).
+    const exportar = async () => {
+        setExportando(true);
+        try {
+            const bolsas = await listarBolsas({
+                status: "ATIVA",
+                arquivadas: false,
+            });
+            const total = await exportarEstante(bolsas, hojeISO());
+            toast.success(
+                total === 1
+                    ? "Planilha com 1 bolsa baixada."
+                    : `Planilha com ${total} bolsas baixada.`,
+            );
+        } catch {
+            toast.error("Não deu para exportar a estante. Tente de novo.");
+        } finally {
+            setExportando(false);
+        }
+    };
 
     const atualizar = (fn: (p: URLSearchParams) => void, replace = true) => {
         const next = new URLSearchParams(params);
@@ -105,13 +138,28 @@ export function BolsasPage() {
                         : "Todas as bolsas em consignação, das mais urgentes para as mais tranquilas."
                 }
                 actions={
-                    <Button
-                        onClick={() =>
-                            atualizar((p) => p.set("nova", "1"), false)
-                        }
-                    >
-                        <Plus /> Nova bolsa
-                    </Button>
+                    <>
+                        <Button
+                            variant="outline"
+                            onClick={exportar}
+                            disabled={exportando}
+                            title="Baixa uma planilha do Excel com todas as bolsas ativas que estão na estante"
+                        >
+                            {exportando ? (
+                                <Loader2 className="animate-spin" />
+                            ) : (
+                                <Download />
+                            )}
+                            Exportar estante
+                        </Button>
+                        <Button
+                            onClick={() =>
+                                atualizar((p) => p.set("nova", "1"), false)
+                            }
+                        >
+                            <Plus /> Nova bolsa
+                        </Button>
+                    </>
                 }
             />
 
